@@ -7,7 +7,9 @@
     <meta name="description" content="Chanta partners with brands and spaces that share our love for real, honest living. Explore partnerships, subscriptions, and wholesale opportunities.">
 
     <!-- Fonts -->
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -16,107 +18,137 @@
                 extend: {
                     colors: {
                         brand: {
-                            yellow:  '#F9D151',
-                            gold:    '#D4AF37',
-                            charcoal:'#242424',
-                            sage:    '#E3EDE8',
-                            earth:   '#8B7355',
-                            cream:   '#FDFCF8',
-                            forest:  '#2D3A2D',
-                            green:   '#2D6A4F',
+                            yellow:  '#F59E1B',   /* Navel amber */
+                            gold:    '#C9A250',   /* arcs, bars, progress only */
+                            card:    '#F9F1E6',
+                            line:    '#DCC7AC',
+                            valencia:'#E8890F',
+                            caracara:'#F07A4F',
+                            charcoal:'#172019',   /* Ink */
+                            sage:    '#D7E3D2',
+                            earth:   '#585C53',
+                            cream:   '#F2E4D4',   /* Paper */
+                            forest:  '#0F4D2F',   /* Chanta green */
+                            green:   '#0F4D2F',
                         }
                     },
-                    borderRadius: {
-                        '4xl': '2rem',
-                        '5xl': '3rem',
-                    }
+                    borderRadius: { 'tight': '6px' }
                 }
             }
         }
     </script>
 
     <style>
-        :root { --bg: #FDFCF8; }
+        :root { --bg: #F2E4D4; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             background-color: var(--bg);
-            color: #242424;
-            font-family: 'General Sans', sans-serif;
+            background-image: url('assets/pack/paper.jpg');
+            background-size: 250px 250px;
+            color: #172019;
+            font-family: 'Instrument Sans', sans-serif;
             -webkit-font-smoothing: antialiased;
         }
+        h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight:700; letter-spacing: -0.4px; }
+        .disc { position:absolute; border-radius:50%; }
+        .arc  { position:absolute; border-radius:50%; border:1.5px solid transparent;
+                border-top-color:#C9A250; border-left-color:#C9A250; }
+        .poster { display:block; width:100%; aspect-ratio:3/2; object-fit:cover;
+            -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(180deg,transparent,#000 7%);
+            -webkit-mask-composite:source-in;
+            mask-image:linear-gradient(90deg,transparent,#000 12%),linear-gradient(180deg,transparent,#000 7%);
+            mask-composite:intersect; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+            outline: 2px solid #0F4D2F; outline-offset: 2px; }
 
         /* Nav */
         nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 100;
             display: flex; align-items: center; justify-content: space-between;
             padding: 1.25rem 2.5rem;
-            background: rgba(253,252,248,0.9);
+            background: rgba(242,228,212,0.94);
             backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(36,36,36,0.06);
+            border-bottom: 1px solid #DCC7AC;
         }
-        nav a { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: #242424; opacity: 0.55; transition: opacity 0.2s; }
-        nav a:hover { opacity: 1; }
-        nav .logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; opacity: 1; }
+        nav a { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: #585C53; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: #172019; }
+        nav .logo { font-family:'Fraunces',Georgia,serif; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.4px; color:#172019; }
 
         /* Hero */
-        .page-hero {
-            min-height: 55vh;
-            display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 8rem 2.5rem 4rem;
-            background: linear-gradient(160deg, #2D3A2D 0%, #1a2a1a 100%);
-            position: relative; overflow: hidden;
-        }
-        .page-hero::before {
-            content: ''; position: absolute; inset: 0;
-            background: radial-gradient(ellipse at 70% 40%, rgba(212,175,55,0.18) 0%, transparent 60%);
-        }
-        .page-hero h1 { font-size: clamp(3rem, 8vw, 7rem); font-weight: 700; line-height: 0.95; color: #FDFCF8; position: relative; }
-        .page-hero p { font-size: 1.1rem; color: rgba(253,252,248,0.6); max-width: 540px; margin-top: 1.5rem; position: relative; }
+        .page-hero { padding: 7.5rem 0 0; position: relative; }
+        .page-hero .hero-inner { max-width: 1140px; margin: 0 auto; padding: 0 2.5rem; }
+        .page-hero h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); font-weight: 700; line-height: 0.96; color: #172019; }
+        .page-hero p { font-size: 1.1rem; color: #585C53; max-width: 36em; margin-top: 1.25rem; line-height: 1.6; }
+        .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+        .btn-forest { display:inline-flex; align-items:center; gap:0.55rem; background:#0F4D2F; color:#F2E4D4;
+            font-weight:700; font-size:0.9rem; padding:1rem 1.9rem; border-radius:999px; border:none;
+            cursor:pointer; text-decoration:none; transition:background .2s; }
+        .btn-forest:hover { background:#0A3A23; color:#F2E4D4; }
+        .btn-quiet { display:inline-flex; align-items:center; gap:0.55rem; background:transparent; color:#172019;
+            border:1px solid #DCC7AC; font-weight:700; font-size:0.9rem; padding:1rem 1.9rem; border-radius:999px;
+            cursor:pointer; text-decoration:none; transition:border-color .2s; }
+        .btn-quiet:hover { border-color:#0F4D2F; }
 
-        .section-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #D4AF37; margin-bottom: 1rem; }
+        .section-label { font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #775820; margin-bottom: 1rem; }
 
         /* Subscription */
-        .sub-card { background: #242424; border-radius: 2.5rem; padding: 3rem; color: white; position: relative; overflow: hidden; }
-        .sub-card::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(212,175,55,0.25) 0%, transparent 70%); }
+        .sub-card { background: #0F4D2F; border-radius: 6px; padding: 3rem; color: white; position: relative; overflow: hidden; }
+        .sub-card::before { content: ''; position: absolute; z-index: 0; top: -74px; right: -58px; width: 180px; height: 180px; border-radius: 50%; background: #F68B0C; }
+        .sub-card::after { content: ''; position: absolute; z-index: 0; top: -96px; right: -80px; width: 224px; height: 224px; border-radius: 50%; border: 1.5px solid transparent; border-top-color: #C9A250; border-left-color: #C9A250; }
 
         /* Partner card */
-        .partner-card { background: white; border: 1px solid rgba(36,36,36,0.07); border-radius: 2rem; padding: 2.5rem; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .partner-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(36,36,36,0.08); }
+        .partner-card { background: #F9F1E6; border: 1px solid #DCC7AC; border-radius: 6px; padding: 2.5rem; transition: border-color 0.2s ease; }
+        .partner-card:hover { border-color: #0F4D2F; }
 
         /* Pill tags */
-        .pill { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(212,175,55,0.12); color: #D4AF37; border: 1px solid rgba(212,175,55,0.25); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+        .pill { display: inline-flex; align-items: center; gap: 0.4rem; background: #D7E3D2; color: #0F4D2F; border: 1px solid rgba(15,77,47,0.25); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 
         /* Hospitality CTA */
-        .hospitality-cta { background: linear-gradient(135deg, #2D6A4F 0%, #1a4a32 100%); border-radius: 2.5rem; padding: 4rem; position: relative; overflow: hidden; }
-        .hospitality-cta::after { content: ''; position: absolute; bottom: -40px; right: -40px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(212,175,55,0.2) 0%, transparent 70%); }
+        .hospitality-cta { background: #0F4D2F; border-radius: 1.75rem; padding: 4rem; position: relative; overflow: hidden; }
+        .hospitality-cta::after { content: ''; position: absolute; bottom: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; background: #1E7F4A; opacity: .65; }
 
         /* Form inputs */
         .form-input {
             width: 100%;
-            background: rgba(36,36,36,0.04);
-            border: 1.5px solid rgba(36,36,36,0.1);
-            border-radius: 1rem;
+            background: #F2E4D4;
+            border: 1px solid #DCC7AC;
+            border-radius: 6px;
             padding: 0.85rem 1.1rem;
-            font-family: 'General Sans', sans-serif;
+            font-family: 'Instrument Sans', sans-serif;
             font-size: 0.9rem;
-            color: #242424;
+            color: #172019;
             transition: border-color 0.2s, box-shadow 0.2s;
             outline: none;
         }
-        .form-input:focus { border-color: #D4AF37; box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
-        .form-input::placeholder { color: rgba(36,36,36,0.35); }
+        .form-input:focus { border-color: #0F4D2F; box-shadow: none; outline: 2px solid #0F4D2F; outline-offset: 1px; }
+        .form-input::placeholder { color: #585C53; }
         textarea.form-input { resize: vertical; min-height: 110px; }
 
         /* Modal */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
         .modal-overlay.open { opacity: 1; pointer-events: all; }
-        .modal-box { background: #FDFCF8; border-radius: 2.5rem; padding: 3rem; max-width: 480px; width: 100%; position: relative; transform: translateY(20px); transition: transform 0.25s; }
+        .modal-box { background: #F2E4D4; border-radius: 6px; padding: 3rem; max-width: 480px; width: 100%; position: relative; transform: translateY(20px); transition: transform 0.25s; }
         .modal-overlay.open .modal-box { transform: translateY(0); }
 
+        /* ── MOBILE ────────────────────────────────── */
+        @media (max-width: 860px) {
+            nav { padding: 0.9rem 1.25rem; gap: 1rem; }
+            nav .logo { font-size: 1rem; flex: none; }
+            nav > div { gap: 0.9rem !important; flex-wrap: wrap; justify-content: flex-end; }
+            nav a { font-size: 0.62rem; letter-spacing: 0.08em; }
+            .page-hero { padding-top: 6rem; }
+            .page-hero .hero-inner { padding: 0 1.25rem; }
+            .sub-card { padding: 1.75rem 1.25rem; }
+            .partner-card { padding: 1.75rem 1.25rem; }
+            .hospitality-cta { padding: 2rem 1.25rem; }
+            footer { flex-direction: column; gap: 1rem; padding: 2rem 1.25rem; text-align: center; }
+            footer > div { gap: 1rem !important; flex-wrap: wrap; justify-content: center; }
+        }
+
         /* Footer */
-        footer { background: #242424; color: rgba(253,252,248,0.5); padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; }
-        footer a { color: rgba(253,252,248,0.5); text-decoration: none; }
-        footer a:hover { color: #D4AF37; }
+        footer { background: #172019; color: rgba(242,228,212,0.7); padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; }
+        footer a { color: rgba(242,228,212,0.7); text-decoration: none; }
+        footer a:hover { color: #F2E4D4; }
     </style>
 </head>
 <body>
@@ -127,15 +159,28 @@
         <div class="flex gap-8">
             <a href="our-juice.html">Our Juice</a>
             <a href="our-story.html">Our Story</a>
-            <a href="our-partnerships.html" style="opacity:1;">Partnerships</a>
+            <a href="our-partnerships.html" class="active">Partnerships</a>
         </div>
     </nav>
 
     <!-- HERO -->
     <section class="page-hero">
-        <p class="section-label">Community &amp; Commerce</p>
-        <h1>Real<br>partnerships,<br><span style="color:#D4AF37;">shared roots.</span></h1>
-        <p>We partner with people and places who believe in the same things we do — real ingredients, honest work, and showing up for their community.</p>
+        <div class="hero-inner">
+            <p class="section-label">Community &amp; commerce</p>
+            <h1>Real partnerships,<br><span>shared roots.</span></h1>
+            <p>We partner with people and places who believe in the same things we do — real ingredients,
+               honest work, and showing up for their community. Tell us about your space and we'll reply within 24 hours.</p>
+            <div class="hero-cta">
+                <button onclick="showPartnerForm(); document.getElementById('partner-form-panel').scrollIntoView({behavior:'smooth',block:'center'});" class="btn-forest">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Become a partner
+                </button>
+                <button onclick="whatsappPartner()" class="btn-quiet">
+                    <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i> Ask on WhatsApp
+                </button>
+            </div>
+        </div>
+        <img class="poster" style="margin-top:2.5rem;" src="assets/pack/life-lean.jpg"
+             alt="Two people sitting on a forest-green block with bottles of Chanta orange juice, on cream paper with an orange disc and gold arc">
     </section>
 
     <main class="max-w-6xl mx-auto px-6 lg:px-10 py-20 space-y-28">
@@ -146,30 +191,30 @@
             <h2 class="text-4xl lg:text-5xl font-bold mb-12 leading-tight">Subscribe &amp; save.<br>Every month.</h2>
 
             <div class="sub-card">
-                <div class="relative z-10">
+                <div class="relative" style="z-index:1;">
 
                     <!-- Benefits (full width) -->
                     <div class="grid lg:grid-cols-2 gap-12 mb-10 items-start">
                         <div>
-                            <span class="pill mb-6 inline-flex"><i class="fa-solid fa-star"></i> Chanta Members</span>
+                            <span class="pill mb-6 inline-flex" style="background:rgba(255,255,255,0.1); color:#F59E1B; border-color:rgba(255,255,255,0.18);"><i class="fa-solid fa-star"></i> Chanta Members</span>
                             <h3 class="text-3xl font-bold text-white mt-4 mb-4">Monthly Subscription</h3>
-                            <p class="text-white/60 text-base leading-relaxed">Join the Chanta circle. A monthly subscription that keeps your fridge stocked with cold-pressed sunshine — at a discount, with free delivery, every time.</p>
+                            <p class="text-white/80 text-base leading-relaxed">Join the Chanta circle. A monthly subscription that keeps your fridge stocked with cold-pressed sunshine — at a discount, with free delivery, every time.</p>
                         </div>
                         <ul class="space-y-4 mt-2">
                             <li class="flex items-start gap-3 text-white/80">
-                                <i class="fa-solid fa-circle-check text-brand-gold mt-0.5 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check mt-0.5 shrink-0" style="color:#BFD6C4;" aria-hidden="true"></i>
                                 <span><strong class="text-white">Free delivery</strong> on every order, always</span>
                             </li>
                             <li class="flex items-start gap-3 text-white/80">
-                                <i class="fa-solid fa-circle-check text-brand-gold mt-0.5 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check mt-0.5 shrink-0" style="color:#BFD6C4;" aria-hidden="true"></i>
                                 <span><strong class="text-white">15% off</strong> every pack — the longer you stay, the more you save</span>
                             </li>
                             <li class="flex items-start gap-3 text-white/80">
-                                <i class="fa-solid fa-circle-check text-brand-gold mt-0.5 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check mt-0.5 shrink-0" style="color:#BFD6C4;" aria-hidden="true"></i>
                                 <span><strong class="text-white">Pause or cancel</strong> anytime — no lock-ins</span>
                             </li>
                             <li class="flex items-start gap-3 text-white/80">
-                                <i class="fa-solid fa-circle-check text-brand-gold mt-0.5 shrink-0"></i>
+                                <i class="fa-solid fa-circle-check mt-0.5 shrink-0" style="color:#BFD6C4;" aria-hidden="true"></i>
                                 <span><strong class="text-white">First access</strong> to new flavours and seasonal drops</span>
                             </li>
                         </ul>
@@ -177,26 +222,26 @@
 
                     <!-- Stats -->
                     <div class="grid grid-cols-3 gap-4 mb-8">
-                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
-                            <p class="text-brand-gold text-2xl font-bold mb-1">15%</p>
-                            <p class="text-white/40 text-[10px] uppercase tracking-widest font-bold">Discount</p>
+                        <div class="border border-[rgba(242,228,212,.25)] rounded-tight p-4 text-center" style="background:rgba(242,228,212,.07);">
+                            <p class="text-brand-yellow text-2xl font-bold mb-1" style="font-family:'Fraunces',Georgia,serif;">15%</p>
+                            <p class="text-white/80 text-[10px] uppercase tracking-widest font-bold">Discount</p>
                         </div>
-                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
-                            <p class="text-brand-gold text-2xl font-bold mb-1">R0</p>
-                            <p class="text-white/40 text-[10px] uppercase tracking-widest font-bold">Delivery</p>
+                        <div class="border border-[rgba(242,228,212,.25)] rounded-tight p-4 text-center" style="background:rgba(242,228,212,.07);">
+                            <p class="text-brand-yellow text-2xl font-bold mb-1" style="font-family:'Fraunces',Georgia,serif;">R0</p>
+                            <p class="text-white/80 text-[10px] uppercase tracking-widest font-bold">Delivery</p>
                         </div>
-                        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
-                            <p class="text-brand-gold text-2xl font-bold mb-1">∞</p>
-                            <p class="text-white/40 text-[10px] uppercase tracking-widest font-bold">Sunshine</p>
+                        <div class="border border-[rgba(242,228,212,.25)] rounded-tight p-4 text-center" style="background:rgba(242,228,212,.07);">
+                            <p class="text-brand-yellow text-2xl font-bold mb-1" style="font-family:'Fraunces',Georgia,serif;">∞</p>
+                            <p class="text-white/80 text-[10px] uppercase tracking-widest font-bold">Sunshine</p>
                         </div>
                     </div>
 
                     <!-- CTAs — natural bottom row -->
                     <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
-                        <a href="account.html?action=signup" class="flex-1 bg-brand-gold text-white font-bold py-4 rounded-full text-sm flex items-center justify-center gap-2 hover:bg-white hover:text-brand-charcoal transition-colors">
+                        <a href="account.html?action=signup" class="flex-1 bg-brand-cream text-brand-forest font-bold py-4 rounded-full text-sm flex items-center justify-center gap-2 hover:bg-brand-charcoal hover:text-brand-cream transition-colors">
                             <i class="fa-solid fa-user-plus"></i> Create Account
                         </a>
-                        <a href="account.html" class="flex-1 bg-white/5 border border-white/15 text-white font-bold py-4 rounded-full text-sm flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">
+                        <a href="account.html" class="flex-1 bg-transparent border border-[rgba(242,228,212,.45)] text-brand-cream font-bold py-4 rounded-full text-sm flex items-center justify-center gap-2 hover:bg-[rgba(242,228,212,.1)] transition-colors">
                             <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
                         </a>
                     </div>
@@ -219,24 +264,24 @@
                     </div>
                     <span class="pill mb-4 inline-flex"><i class="fa-solid fa-handshake-simple"></i> Refreshment Partner</span>
                     <h3 class="text-2xl font-bold mt-4 mb-3">Bare</h3>
-                    <p class="text-brand-charcoal/60 leading-relaxed text-sm">Bare is where we pour. As their official refreshment partner, Chanta cold-pressed juice fuels their meetings, seminars, and events — keeping the room sharp, hydrated, and at their best every time.</p>
-                    <div class="mt-6 pt-6 border-t border-brand-charcoal/5 flex items-center gap-2 text-sm text-brand-charcoal/40 font-medium">
-                        <i class="fa-solid fa-location-dot text-brand-gold"></i> Johannesburg, South Africa
+                    <p class="text-brand-earth leading-relaxed text-sm">Bare is where we pour. As their official refreshment partner, Chanta cold-pressed juice fuels their meetings, seminars, and events — keeping the room sharp, hydrated, and at their best every time.</p>
+                    <div class="mt-6 pt-6 border-t border-brand-charcoal/5 flex items-center gap-2 text-sm text-brand-earth font-medium">
+                        <i class="fa-solid fa-location-dot" style="color:#0F4D2F;" aria-hidden="true"></i> Johannesburg, South Africa
                     </div>
                 </div>
 
                 <!-- FYP Connect -->
                 <div class="partner-card">
                     <div class="h-20 flex items-center mb-6">
-                        <div class="text-3xl font-black tracking-tight" style="font-family:'General Sans',sans-serif;">
-                            FYP <span style="color:#D4AF37;">Connect</span>
+                        <div class="text-3xl font-black tracking-tight" style="font-family:'Instrument Sans',sans-serif;">
+                            FYP <span style="color:#A3321F;">Connect</span>
                         </div>
                     </div>
                     <span class="pill mb-4 inline-flex"><i class="fa-solid fa-handshake-simple"></i> Networking Partner</span>
                     <h3 class="text-2xl font-bold mt-4 mb-3">FYP Connect</h3>
-                    <p class="text-brand-charcoal/60 leading-relaxed text-sm">FYP Connect is a curated experience built for creative industries — designers, producers, architects, and the founders shaping culture. It's where creative business people meet, connect, and build. Chanta keeps the room fuelled with cold-pressed energy from first handshake to last conversation.</p>
-                    <div class="mt-6 pt-6 border-t border-brand-charcoal/5 flex items-center gap-2 text-sm text-brand-charcoal/40 font-medium">
-                        <i class="fa-solid fa-location-dot text-brand-gold"></i> Johannesburg, South Africa
+                    <p class="text-brand-earth leading-relaxed text-sm">FYP Connect is a curated experience built for creative industries — designers, producers, architects, and the founders shaping culture. It's where creative business people meet, connect, and build. Chanta keeps the room fuelled with cold-pressed energy from first handshake to last conversation.</p>
+                    <div class="mt-6 pt-6 border-t border-brand-charcoal/5 flex items-center gap-2 text-sm text-brand-earth font-medium">
+                        <i class="fa-solid fa-location-dot" style="color:#0F4D2F;" aria-hidden="true"></i> Johannesburg, South Africa
                     </div>
                 </div>
             </div>
@@ -246,22 +291,22 @@
         <section>
             <p class="section-label">Hospitality &amp; Trade</p>
             <h2 class="text-4xl lg:text-5xl font-bold mb-4 leading-tight">In the hospitality<br>space?</h2>
-            <p class="text-brand-charcoal/50 mb-12 max-w-xl">If you run a hotel, restaurant, festival, or market, we'd love to be your juice partner. Get in touch below or start the conversation on WhatsApp instantly.</p>
+            <p class="text-brand-earth mb-12 max-w-xl">If you run a hotel, restaurant, festival, or market, we'd love to be your juice partner. Get in touch below or start the conversation on WhatsApp instantly.</p>
 
             <div class="grid lg:grid-cols-5 gap-8 items-start">
 
                 <!-- Progressive gravity: CTA first, form on demand -->
-                <div class="lg:col-span-3 bg-white border border-brand-charcoal/5 shadow-xl shadow-brand-charcoal/4 rounded-3xl p-8">
+                <div class="lg:col-span-3 bg-brand-card border border-[#DCC7AC] rounded-tight p-8">
 
                     <!-- Default state -->
                     <div id="partner-cta">
                         <h3 class="text-2xl font-bold mb-2">Let's work together</h3>
-                        <p class="text-brand-charcoal/40 text-sm mb-8">Tell us about your business and we'll get back to you within 24 hours.</p>
+                        <p class="text-brand-earth text-sm mb-8">Tell us about your business and we'll get back to you within 24 hours.</p>
                         <div class="flex flex-col sm:flex-row gap-3">
-                            <button onclick="showPartnerForm()" class="flex-1 bg-brand-charcoal text-white font-bold py-4 rounded-full hover:bg-brand-gold transition-colors text-sm flex items-center justify-center gap-2">
+                            <button onclick="showPartnerForm()" class="flex-1 bg-brand-forest text-brand-cream font-bold py-4 rounded-full hover:bg-[#0A3A23] transition-colors text-sm flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-pen-to-square"></i> Get in Touch
                             </button>
-                            <button onclick="whatsappPartner()" class="flex-1 bg-[#25D366] text-white font-bold py-4 rounded-full hover:scale-[1.02] transition-transform text-sm flex items-center justify-center gap-2">
+                            <button onclick="whatsappPartner()" class="flex-1 bg-[#25D366] text-white font-bold py-4 rounded-full hover:brightness-95 transition-all text-sm flex items-center justify-center gap-2">
                                 <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Us
                             </button>
                         </div>
@@ -271,26 +316,26 @@
                     <div id="partner-form-panel" class="hidden" style="animation: slideDown 0.3s ease;">
                         <div class="flex items-center justify-between mb-5">
                             <h3 class="text-xl font-bold">Get in touch</h3>
-                            <button onclick="hidePartnerForm()" class="text-brand-charcoal/30 hover:text-brand-charcoal transition-colors text-sm"><i class="fa-solid fa-xmark"></i></button>
+                            <button onclick="hidePartnerForm()" class="text-brand-earth hover:text-brand-charcoal transition-colors text-sm"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                         <form id="partnerForm" onsubmit="handlePartnerForm(event)" class="space-y-4">
                             <div class="grid sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Name</label>
+                                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Name</label>
                                     <input type="text" id="p-name" required placeholder="Your full name" class="form-input">
                                 </div>
                                 <div>
-                                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Business Name</label>
+                                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Business Name</label>
                                     <input type="text" id="p-biz" required placeholder="e.g. The Capital Hotel" class="form-input">
                                 </div>
                             </div>
                             <div class="grid sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
+                                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
                                     <input type="email" id="p-email" required placeholder="you@business.com" class="form-input">
                                 </div>
                                 <div>
-                                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Phone</label>
+                                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Phone</label>
                                     <input type="tel" id="p-phone" required placeholder="+27 60 000 0000" class="form-input">
                                 </div>
                             </div>
@@ -305,10 +350,10 @@
                             </select>
                             <textarea id="p-message" required placeholder="Tell us a bit about your business and what you need..." class="form-input"></textarea>
                             <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                                <button type="submit" class="flex-1 bg-brand-charcoal text-white font-bold py-4 rounded-full hover:bg-brand-gold transition-colors text-sm flex items-center justify-center gap-2">
+                                <button type="submit" class="flex-1 bg-brand-forest text-brand-cream font-bold py-4 rounded-full hover:bg-[#0A3A23] transition-colors text-sm flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-paper-plane"></i> Send Enquiry
                                 </button>
-                                <button type="button" onclick="whatsappPartner()" class="flex-1 bg-[#25D366] text-white font-bold py-4 rounded-full hover:scale-[1.02] transition-transform text-sm flex items-center justify-center gap-2">
+                                <button type="button" onclick="whatsappPartner()" class="flex-1 bg-[#25D366] text-white font-bold py-4 rounded-full hover:brightness-95 transition-all text-sm flex items-center justify-center gap-2">
                                     <i class="fa-brands fa-whatsapp"></i> WhatsApp Instead
                                 </button>
                             </div>
@@ -316,7 +361,7 @@
                         <div id="partnerSuccess" class="hidden text-center py-6">
                             <i class="fa-solid fa-check text-green-500 text-2xl mb-3 block"></i>
                             <h4 class="text-xl font-bold mb-1">Message received!</h4>
-                            <p class="text-brand-charcoal/50 text-sm mb-4">We'll get back to you within 24 hours.</p>
+                            <p class="text-brand-earth text-sm mb-4">We'll get back to you within 24 hours.</p>
                             <button onclick="whatsappPartner()" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-bold py-3 px-6 rounded-full text-sm">
                                 <i class="fa-brands fa-whatsapp"></i> Open WhatsApp
                             </button>
@@ -326,30 +371,30 @@
 
                 <!-- Right: venue types + green accent -->
                 <div class="lg:col-span-2 space-y-4">
-                    <div style="background: linear-gradient(135deg, #2D6A4F 0%, #1a4a32 100%); border-radius: 2rem; padding: 2rem; position: relative; overflow: hidden;">
-                        <div style="position:absolute;bottom:-30px;right:-30px;width:200px;height:200px;background:radial-gradient(circle,rgba(212,175,55,0.2) 0%,transparent 70%);"></div>
-                        <p class="text-brand-gold text-xs uppercase tracking-widest font-bold mb-4">We supply</p>
+                    <div style="background: #0F4D2F; border-radius: 6px; padding: 2rem; position: relative; overflow: hidden;">
+                        <div style="position:absolute;bottom:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:#1E7F4A;opacity:.65;" aria-hidden="true"></div>
+                        <p class="text-[#B8DCC4] text-xs uppercase tracking-widest font-bold mb-4">We supply</p>
                         <div class="space-y-3 relative">
                             <div class="flex items-center gap-3 text-white/80 text-sm">
-                                <i class="fa-solid fa-hotel text-brand-gold w-5 text-center"></i> Hotels &amp; Lodges
+                                <i class="fa-solid fa-hotel text-[#B8DCC4] w-5 text-center"></i> Hotels &amp; Lodges
                             </div>
                             <div class="flex items-center gap-3 text-white/80 text-sm">
-                                <i class="fa-solid fa-utensils text-brand-gold w-5 text-center"></i> Restaurants &amp; Cafés
+                                <i class="fa-solid fa-utensils text-[#B8DCC4] w-5 text-center"></i> Restaurants &amp; Cafés
                             </div>
                             <div class="flex items-center gap-3 text-white/80 text-sm">
-                                <i class="fa-solid fa-music text-brand-gold w-5 text-center"></i> Festivals &amp; Markets
+                                <i class="fa-solid fa-music text-[#B8DCC4] w-5 text-center"></i> Festivals &amp; Markets
                             </div>
                             <div class="flex items-center gap-3 text-white/80 text-sm">
-                                <i class="fa-solid fa-briefcase text-brand-gold w-5 text-center"></i> Corporate Offices
+                                <i class="fa-solid fa-briefcase text-[#B8DCC4] w-5 text-center"></i> Corporate Offices
                             </div>
                         </div>
                     </div>
-                    <div class="bg-white border border-brand-charcoal/5 rounded-2xl p-5 text-sm text-brand-charcoal/50 leading-relaxed">
-                        <i class="fa-solid fa-bolt text-brand-gold mr-2"></i>
+                    <div class="bg-brand-card border border-[#DCC7AC] rounded-tight p-5 text-sm leading-relaxed" style="color:#585C53;">
+                        <i class="fa-solid fa-bolt mr-2" style="color:#0F4D2F;" aria-hidden="true"></i>
                         <strong class="text-brand-charcoal">Fast turnaround.</strong> We respond to all partnership enquiries within 24 hours and can have your first delivery organised within the week.
                     </div>
-                    <div class="bg-white border border-brand-charcoal/5 rounded-2xl p-5 text-sm text-brand-charcoal/50 leading-relaxed">
-                        <i class="fa-solid fa-tag text-brand-gold mr-2"></i>
+                    <div class="bg-brand-card border border-[#DCC7AC] rounded-tight p-5 text-sm leading-relaxed" style="color:#585C53;">
+                        <i class="fa-solid fa-tag mr-2" style="color:#0F4D2F;" aria-hidden="true"></i>
                         <strong class="text-brand-charcoal">Wholesale pricing.</strong> Business orders come with dedicated trade rates, flexible volume options, and a dedicated Chanta contact.
                     </div>
                 </div>

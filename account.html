@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Account — Chanta</title>
     <meta name="description" content="Manage your Chanta membership — view orders, manage payments, and get support.">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -14,91 +16,112 @@
                 extend: {
                     colors: {
                         brand: {
-                            gold:    '#D4AF37',
-                            charcoal:'#242424',
-                            cream:   '#FDFCF8',
-                            forest:  '#2D3A2D',
-                            green:   '#2D6A4F',
-                            sage:    '#E3EDE8',
+                            gold:    '#C9A250',   /* arcs, bars, progress only */
+                            card:    '#F9F1E6',
+                            line:    '#DCC7AC',
+                            charcoal:'#172019',   /* Ink */
+                            cream:   '#F2E4D4',   /* Paper */
+                            forest:  '#0F4D2F',   /* Chanta green */
+                            green:   '#0F4D2F',
+                            sage:    '#D7E3D2',
                         }
                     },
-                    borderRadius: { '4xl': '2rem', '5xl': '3rem' }
+                    borderRadius: { 'tight': '6px' }
                 }
             }
         }
     </script>
     <style>
-        :root { --bg: #FDFCF8; }
+        :root { --bg: #F2E4D4; }
         * { margin:0; padding:0; box-sizing:border-box; }
-        body { background-color: var(--bg); color: #242424; font-family:'General Sans',sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh; }
+        body {
+            background-color: var(--bg);
+            background-image: url('assets/pack/paper.jpg');
+            background-size: 250px 250px;
+            color: #172019; font-family:'Instrument Sans',sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh;
+        }
+        h1, h2, h3, h4 { font-family:'Fraunces',Georgia,serif; font-weight:700; letter-spacing:-0.4px; }
+        .disc { position:absolute; border-radius:50%; }
+        .arc { position:absolute; border-radius:50%; border:1.5px solid transparent; border-top-color:#C9A250; border-left-color:#C9A250; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline:2px solid #0F4D2F; outline-offset:2px; }
 
-        /* Auth screen */
+        /* Auth screen — flat Chanta green with offset discs */
         .auth-bg {
             min-height: 100vh;
-            background: linear-gradient(160deg, #2D3A2D 0%, #1a2a1a 100%);
+            background: #0F4D2F;
             display: flex; align-items: center; justify-content: center;
             padding: 2rem;
             position: relative; overflow: hidden;
         }
+        /* Forest card language from the app: one flat orange disc, one gold arc */
         .auth-bg::before {
-            content:''; position:absolute; inset:0;
-            background: radial-gradient(ellipse at 70% 30%, rgba(212,175,55,0.15) 0%, transparent 60%);
+            content:''; position:absolute;
+            top: -14vmin; right: 10vw;
+            width: 40vmin; height: 40vmin; border-radius: 50%;
+            background: #F68B0C;
+        }
+        .auth-bg::after {
+            content:''; position:absolute;
+            top: -20vmin; right: 6vw;
+            width: 52vmin; height: 52vmin; border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #C9A250; border-left-color: #C9A250;
         }
         .auth-card {
-            background: #FDFCF8; border-radius: 2.5rem; padding: 3rem;
+            background: #F9F1E6; border: 1px solid #DCC7AC; border-radius: 6px; padding: 3rem;
             width: 100%; max-width: 440px; position: relative; z-index: 1;
         }
 
         /* Input */
         .inp {
-            width:100%; background: rgba(36,36,36,0.04); border: 1.5px solid rgba(36,36,36,0.1);
-            border-radius: 1rem; padding: 0.85rem 1.1rem;
-            font-family:'General Sans',sans-serif; font-size:0.9rem; color:#242424;
+            width:100%; background: #F2E4D4; border: 1px solid #DCC7AC;
+            border-radius: 6px; padding: 0.85rem 1.1rem;
+            font-family:'Instrument Sans',sans-serif; font-size:0.9rem; color:#172019;
             transition: border-color 0.2s, box-shadow 0.2s; outline:none;
         }
-        .inp:focus { border-color:#D4AF37; box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
-        .inp::placeholder { color:rgba(36,36,36,0.35); }
+        .inp:focus { border-color:#0F4D2F; box-shadow:none; outline:2px solid #0F4D2F; outline-offset:1px; }
+        .inp::placeholder { color:#585C53; }
 
         /* Dashboard layout */
         .dash-sidebar {
             width: 260px; min-width: 260px;
-            background: #242424; min-height: 100vh;
+            background: #0F4D2F; min-height: 100vh;
             padding: 2rem 1.5rem;
             display: flex; flex-direction: column; gap: 0.5rem;
             position: sticky; top: 0; height: 100vh;
         }
         .dash-nav-item {
             display: flex; align-items: center; gap: 0.85rem;
-            padding: 0.75rem 1rem; border-radius: 1rem;
+            padding: 0.75rem 1rem; border-radius: 6px;
             font-size: 0.85rem; font-weight: 600; cursor: pointer;
-            color: rgba(253,252,248,0.45); transition: all 0.2s;
+            color: rgba(242,228,212,0.7); transition: all 0.2s;
             text-decoration: none;
         }
-        .dash-nav-item:hover { color: white; background: rgba(255,255,255,0.05); }
-        .dash-nav-item.active { color: white; background: rgba(212,175,55,0.15); color: #D4AF37; }
+        .dash-nav-item:hover { color: #F2E4D4; background: rgba(242,228,212,0.08); }
+        .dash-nav-item.active { background: rgba(242,228,212,0.14); color: #F2E4D4; }
         .dash-nav-item i { width: 18px; text-align: center; }
 
         /* Cards */
         .dash-card {
-            background: white; border: 1px solid rgba(36,36,36,0.06);
-            border-radius: 2rem; padding: 2rem;
+            background: #F9F1E6; border: 1px solid #DCC7AC;
+            border-radius: 6px; padding: 2rem;
         }
         .stat-chip {
-            background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.15);
-            border-radius: 1rem; padding: 1rem 1.25rem;
+            background: #F9F1E6; border: 1px solid #DCC7AC;
+            border-radius: 6px; padding: 1rem 1.25rem;
             text-align: center;
         }
 
         /* Badge */
         .badge { display:inline-flex; align-items:center; gap:0.3rem; padding:0.25rem 0.75rem; border-radius:999px; font-size:0.68rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
-        .badge-gold { background:rgba(212,175,55,0.12); color:#D4AF37; border:1px solid rgba(212,175,55,0.25); }
-        .badge-green { background:rgba(45,106,79,0.1); color:#2D6A4F; border:1px solid rgba(45,106,79,0.2); }
-        .badge-gray  { background:rgba(36,36,36,0.06); color:rgba(36,36,36,0.5); border:1px solid rgba(36,36,36,0.08); }
+        .badge-gold { background:#D7E3D2; color:#0F4D2F; border:1px solid rgba(15,77,47,0.25); }
+        .badge-green { background:#D7E3D2; color:#0F4D2F; border:1px solid rgba(15,77,47,0.25); }
+        .badge-gray  { background:rgba(23,32,25,0.06); color:#585C53; border:1px solid rgba(23,32,25,0.08); }
 
         /* Tab pill */
         .tab-btn { flex:1; padding:0.65rem 1rem; border-radius:999px; font-size:0.8rem; font-weight:700; transition:all 0.2s; cursor:pointer; border:none; background:transparent; }
-        .tab-btn.active { background:#242424; color:white; box-shadow:0 4px 12px rgba(36,36,36,0.15); }
-        .tab-btn:not(.active) { color:rgba(36,36,36,0.45); }
+        .tab-btn.active { background:#0F4D2F; color:#F2E4D4; }
+        .tab-btn:not(.active) { color:#585C53; }
 
         /* Section panel */
         .section-panel { display:none; }
@@ -121,7 +144,7 @@
 <div id="authScreen" class="auth-bg">
     <div class="auth-card">
         <!-- Logo -->
-        <a href="index.html" class="text-xl font-bold tracking-tight block mb-8">Chanta</a>
+        <a href="index.html" class="block mb-8" style="font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.3rem;letter-spacing:-0.4px;color:#172019;text-decoration:none;">Chanta</a>
 
         <!-- Tab toggle -->
         <div class="flex gap-1 bg-brand-charcoal/5 p-1 rounded-full mb-8">
@@ -132,57 +155,57 @@
         <!-- SIGN IN PANEL -->
         <div id="loginPanel" class="fade-up">
             <h2 class="text-2xl font-bold mb-1">Welcome back</h2>
-            <p class="text-brand-charcoal/40 text-sm mb-6">Sign in to manage your subscription.</p>
+            <p class="text-brand-earth text-sm mb-6">Sign in to manage your subscription.</p>
             <form onsubmit="handleLogin(event)" class="space-y-4">
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
                     <input id="li-email" type="email" required placeholder="you@example.com" class="inp">
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Password</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Password</label>
                     <input id="li-pw" type="password" required placeholder="••••••••" class="inp">
                 </div>
-                <div id="loginError" class="hidden text-red-500 text-sm bg-red-50 px-4 py-2 rounded-xl"></div>
-                <button type="submit" class="w-full bg-brand-charcoal text-white font-bold py-4 rounded-full hover:bg-brand-gold transition-colors text-sm">
+                <div id="loginError" class="hidden text-red-500 text-sm bg-red-50 px-4 py-2 rounded-tight"></div>
+                <button type="submit" class="w-full bg-brand-forest text-brand-cream font-bold py-4 rounded-full hover:bg-brand-forest transition-colors text-sm">
                     Sign In
                 </button>
             </form>
-            <p class="text-brand-charcoal/40 text-xs text-center mt-4">Don't have an account? <button onclick="switchAuthTab('signup')" class="text-brand-gold font-bold hover:underline">Sign Up</button></p>
+            <p class="text-brand-earth text-xs text-center mt-4">Don't have an account? <button onclick="switchAuthTab('signup')" class="text-brand-forest font-bold hover:underline">Sign Up</button></p>
         </div>
 
         <!-- SIGN UP PANEL -->
         <div id="signupPanel" class="hidden fade-up">
             <h2 class="text-2xl font-bold mb-1">Create your account</h2>
-            <p class="text-brand-charcoal/40 text-sm mb-6">Join the Chanta circle. Free to start.</p>
+            <p class="text-brand-earth text-sm mb-6">Join the Chanta circle. Free to start.</p>
             <form onsubmit="handleSignup(event)" class="space-y-4">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">First Name</label>
+                        <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">First Name</label>
                         <input id="su-first" type="text" required placeholder="Thabo" class="inp">
                     </div>
                     <div>
-                        <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Last Name</label>
+                        <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Last Name</label>
                         <input id="su-last" type="text" required placeholder="Dlamini" class="inp">
                     </div>
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Email</label>
                     <input id="su-email" type="email" required placeholder="you@example.com" class="inp">
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Phone</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Phone</label>
                     <input id="su-phone" type="tel" required placeholder="+27 60 000 0000" class="inp">
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Delivery Address</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Delivery Address</label>
                     <input id="su-address" type="text" required placeholder="123 Sandton Drive, Johannesburg" class="inp">
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Password</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Password</label>
                     <input id="su-pw" type="password" required placeholder="Create a password" class="inp">
                 </div>
                 <div>
-                    <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Monthly Pack</label>
+                    <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Monthly Pack</label>
                     <select id="su-pack" required class="inp" style="background:white;">
                         <option value="" disabled selected>Choose your pack</option>
                         <option value="12">12 Pack — R 339/mo (15% off)</option>
@@ -190,12 +213,12 @@
                         <option value="54">54 Pack — R 1,469/mo (15% off)</option>
                     </select>
                 </div>
-                <div id="signupError" class="hidden text-red-500 text-sm bg-red-50 px-4 py-2 rounded-xl"></div>
-                <button type="submit" class="w-full bg-brand-gold text-white font-bold py-4 rounded-full hover:bg-brand-charcoal transition-colors text-sm">
+                <div id="signupError" class="hidden text-red-500 text-sm bg-red-50 px-4 py-2 rounded-tight"></div>
+                <button type="submit" class="w-full bg-brand-forest text-white font-bold py-4 rounded-full hover:bg-brand-charcoal transition-colors text-sm">
                     Create Account
                 </button>
             </form>
-            <p class="text-brand-charcoal/40 text-xs text-center mt-4">Already a member? <button onclick="switchAuthTab('login')" class="text-brand-gold font-bold hover:underline">Sign In</button></p>
+            <p class="text-brand-earth text-xs text-center mt-4">Already a member? <button onclick="switchAuthTab('login')" class="text-brand-forest font-bold hover:underline">Sign In</button></p>
         </div>
     </div>
 </div>
@@ -205,7 +228,7 @@
 
     <!-- Sidebar -->
     <aside class="dash-sidebar">
-        <a href="index.html" class="text-white font-bold text-lg tracking-tight mb-8 block">Chanta</a>
+        <a href="index.html" class="mb-8 block" style="font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.2rem;letter-spacing:-0.4px;color:#F2E4D4;text-decoration:none;">Chanta</a>
 
         <a class="dash-nav-item active" onclick="showSection('overview')" id="nav-overview">
             <i class="fa-solid fa-house"></i> Overview
@@ -225,54 +248,54 @@
 
         <div class="mt-auto pt-6 border-t border-white/10">
             <div class="flex items-center gap-3 mb-4">
-                <div id="side-avatar" class="w-9 h-9 rounded-full bg-brand-gold flex items-center justify-center text-white font-bold text-sm shrink-0"></div>
+                <div id="side-avatar" class="w-9 h-9 rounded-full bg-brand-forest flex items-center justify-center text-white font-bold text-sm shrink-0"></div>
                 <div>
                     <p id="side-name" class="text-white text-sm font-semibold"></p>
-                    <p id="side-email" class="text-white/30 text-xs"></p>
+                    <p id="side-email" class="text-white/80 text-xs"></p>
                 </div>
             </div>
-            <button onclick="logout()" class="dash-nav-item w-full text-left" style="color:rgba(253,252,248,0.3);">
+            <button onclick="logout()" class="dash-nav-item w-full text-left" style="color:rgba(242,228,212,0.55);">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
             </button>
         </div>
     </aside>
 
     <!-- Main content -->
-    <main class="flex-1 p-8 overflow-y-auto" style="background:#F7F5F0;">
+    <main class="flex-1 p-8 overflow-y-auto" style="background:#F2E4D4;">
 
         <!-- OVERVIEW -->
         <section id="sec-overview" class="section-panel visible fade-up max-w-4xl mx-auto space-y-6">
             <div>
-                <p class="text-brand-charcoal/40 text-sm uppercase tracking-widest font-bold mb-1">Good to see you</p>
+                <p class="text-brand-earth text-sm uppercase tracking-widest font-bold mb-1">Good to see you</p>
                 <h1 id="dash-greeting" class="text-3xl font-bold">Welcome back 👋</h1>
             </div>
 
             <!-- Stats row -->
             <div class="grid grid-cols-3 gap-4">
                 <div class="stat-chip">
-                    <p class="text-brand-gold text-2xl font-bold" id="stat-orders">&mdash;</p>
-                    <p class="text-brand-charcoal/40 text-xs uppercase tracking-widest font-bold mt-0.5">Deliveries</p>
+                    <p class="text-brand-forest text-2xl font-bold" id="stat-orders">&mdash;</p>
+                    <p class="text-brand-earth text-xs uppercase tracking-widest font-bold mt-0.5">Deliveries</p>
                 </div>
                 <div class="stat-chip">
-                    <p class="text-brand-gold text-2xl font-bold" id="stat-pack">24</p>
-                    <p class="text-brand-charcoal/40 text-xs uppercase tracking-widest font-bold mt-0.5">Pack Size</p>
+                    <p class="text-brand-forest text-2xl font-bold" id="stat-pack">24</p>
+                    <p class="text-brand-earth text-xs uppercase tracking-widest font-bold mt-0.5">Pack Size</p>
                 </div>
                 <div class="stat-chip">
-                    <p class="text-brand-gold text-2xl font-bold">15%</p>
-                    <p class="text-brand-charcoal/40 text-xs uppercase tracking-widest font-bold mt-0.5">Your Discount</p>
+                    <p class="text-brand-forest text-2xl font-bold">15%</p>
+                    <p class="text-brand-earth text-xs uppercase tracking-widest font-bold mt-0.5">Your Discount</p>
                 </div>
             </div>
 
             <!-- Next delivery card -->
-            <div class="dash-card" style="background:linear-gradient(135deg,#242424 0%,#1a1a1a 100%); border:none; position:relative; overflow:hidden;">
-                <div style="position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(212,175,55,0.2) 0%,transparent 70%);"></div>
+            <div class="dash-card" style="background:#172019; border:none; position:relative; overflow:hidden;">
+                <div style="position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;background:#C9A250;" aria-hidden="true"></div>
                 <div class="relative z-10 flex items-center justify-between">
                     <div>
                         <span class="badge badge-gold mb-3 inline-flex"><i class="fa-solid fa-truck"></i> Next Delivery</span>
                         <h3 class="text-white text-xl font-bold mb-1">Your <span id="ov-pack">24 Pack</span> is on its way</h3>
-                        <p class="text-white/50 text-sm">Estimated arrival: <strong class="text-white" id="ov-delivery-date"></strong></p>
+                        <p class="text-white/75 text-sm">Estimated arrival: <strong class="text-white" id="ov-delivery-date"></strong></p>
                     </div>
-                    <div class="text-brand-gold text-5xl opacity-20 hidden lg:block">
+                    <div class="text-brand-forest text-5xl opacity-20 hidden lg:block">
                         <i class="fa-solid fa-bottles-water"></i>
                     </div>
                 </div>
@@ -282,7 +305,7 @@
             <div class="dash-card">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold">Recent Orders</h3>
-                    <button onclick="showSection('orders')" class="text-brand-gold text-xs font-bold hover:underline">View all</button>
+                    <button onclick="showSection('orders')" class="text-brand-forest text-xs font-bold hover:underline">View all</button>
                 </div>
                 <div id="ov-recent-orders"></div>
             </div>
@@ -298,26 +321,26 @@
         <section id="sec-subscription" class="section-panel fade-up max-w-4xl mx-auto space-y-6">
             <h1 class="text-3xl font-bold">My Subscription</h1>
 
-            <div class="dash-card" style="background:#242424; border:none; color:white; position:relative; overflow:hidden;">
-                <div style="position:absolute;top:-50px;right:-50px;width:240px;height:240px;background:radial-gradient(circle,rgba(212,175,55,0.2) 0%,transparent 70%);"></div>
+            <div class="dash-card" style="background:#172019; border:none; color:white; position:relative; overflow:hidden;">
+                <div style="position:absolute;top:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:#C9A250;" aria-hidden="true"></div>
                 <div class="relative z-10">
                     <span class="badge badge-gold mb-4 inline-flex"><i class="fa-solid fa-star"></i> Chanta Member</span>
                     <div class="grid grid-cols-2 gap-6 mt-4">
                         <div>
-                            <p class="text-white/40 text-xs uppercase tracking-widest font-bold mb-1">Current Plan</p>
+                            <p class="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Current Plan</p>
                             <p class="text-white text-xl font-bold" id="sub-plan-label">24 Pack / monthly</p>
                         </div>
                         <div>
-                            <p class="text-white/40 text-xs uppercase tracking-widest font-bold mb-1">Member Since</p>
+                            <p class="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Member Since</p>
                             <p class="text-white text-xl font-bold" id="sub-since"></p>
                         </div>
                         <div>
-                            <p class="text-white/40 text-xs uppercase tracking-widest font-bold mb-1">Next Billing</p>
+                            <p class="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Next Billing</p>
                             <p class="text-white text-xl font-bold" id="sub-next-billing"></p>
                         </div>
                         <div>
-                            <p class="text-white/40 text-xs uppercase tracking-widest font-bold mb-1">Monthly Amount</p>
-                            <p class="text-brand-gold text-xl font-bold" id="sub-amount"></p>
+                            <p class="text-white/80 text-xs uppercase tracking-widest font-bold mb-1">Monthly Amount</p>
+                            <p class="text-brand-forest text-xl font-bold" id="sub-amount"></p>
                         </div>
                     </div>
                 </div>
@@ -332,7 +355,7 @@
             <!-- Pause / cancel -->
             <div class="dash-card border border-red-50">
                 <h3 class="font-bold mb-1">Pause or Cancel</h3>
-                <p class="text-brand-charcoal/40 text-sm mb-4">Need a break? You can pause for up to 2 months or cancel at any time. No penalties.</p>
+                <p class="text-brand-earth text-sm mb-4">Need a break? You can pause for up to 2 months or cancel at any time. No penalties.</p>
                 <div class="flex gap-3">
                     <button onclick="pauseSub()" class="px-6 py-3 bg-brand-charcoal/5 text-brand-charcoal rounded-full text-sm font-bold hover:bg-brand-charcoal/10 transition-colors">
                         Pause Subscription
@@ -354,15 +377,15 @@
                     <h3 class="font-bold">Payment Method</h3>
                     <span class="badge badge-green"><i class="fa-solid fa-lock"></i> Secure</span>
                 </div>
-                <div class="flex items-center gap-4 bg-brand-charcoal/3 border border-brand-charcoal/8 rounded-2xl p-5">
-                    <div class="w-10 h-10 bg-brand-gold/10 rounded-xl flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-credit-card text-brand-gold"></i>
+                <div class="flex items-center gap-4 bg-brand-charcoal/3 border border-brand-charcoal/8 rounded-tight p-5">
+                    <div class="w-10 h-10 bg-brand-forest/10 rounded-tight flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-credit-card text-brand-forest"></i>
                     </div>
                     <div>
                         <p class="font-semibold text-sm">No payment method on file</p>
-                        <p class="text-brand-charcoal/40 text-xs">Set up EFT or card payment via WhatsApp</p>
+                        <p class="text-brand-earth text-xs">Set up EFT or card payment via WhatsApp</p>
                     </div>
-                    <button onclick="updatePayment()" class="ml-auto bg-brand-gold text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-brand-charcoal transition-colors">Set Up</button>
+                    <button onclick="updatePayment()" class="ml-auto bg-brand-forest text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-brand-charcoal transition-colors">Set Up</button>
                 </div>
             </div>
 
@@ -373,15 +396,15 @@
             </div>
 
             <!-- Pay now (for outstanding balance) -->
-            <div class="dash-card border border-brand-gold/20" style="background:rgba(212,175,55,0.04);">
+            <div class="dash-card border border-brand-forest/20" style="background:rgba(201,162,80,0.04);">
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="font-bold mb-1">Next Payment</h3>
-                        <p class="text-brand-charcoal/50 text-sm">Due <span id="pay-due-date"></span></p>
+                        <p class="text-brand-earth text-sm">Due <span id="pay-due-date"></span></p>
                     </div>
                     <div class="text-right">
-                        <p class="text-brand-gold text-2xl font-bold" id="pay-amount"></p>
-                        <button onclick="makePayment()" class="mt-2 bg-brand-gold text-white font-bold py-2.5 px-6 rounded-full text-sm hover:bg-brand-charcoal transition-colors">
+                        <p class="text-brand-forest text-2xl font-bold" id="pay-amount"></p>
+                        <button onclick="makePayment()" class="mt-2 bg-brand-forest text-white font-bold py-2.5 px-6 rounded-full text-sm hover:bg-brand-charcoal transition-colors">
                             Pay Now
                         </button>
                     </div>
@@ -395,43 +418,43 @@
 
             <!-- Quick help -->
             <div class="grid sm:grid-cols-2 gap-4">
-                <button onclick="waSupport('I have a question about my order')" class="dash-card text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
-                    <div class="w-10 h-10 bg-brand-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-brand-gold/20 transition-colors">
-                        <i class="fa-solid fa-box text-brand-gold"></i>
+                <button onclick="waSupport('I have a question about my order')" class="dash-card text-left transition-colors hover:border-brand-forest group">
+                    <div class="w-10 h-10 bg-brand-forest/10 rounded-tight flex items-center justify-center mb-3 group-hover:bg-brand-forest/20 transition-colors">
+                        <i class="fa-solid fa-box text-brand-forest"></i>
                     </div>
                     <h3 class="font-bold mb-1">Order Issue</h3>
-                    <p class="text-brand-charcoal/50 text-sm">Missing, damaged, or late delivery? Let us sort it.</p>
+                    <p class="text-brand-earth text-sm">Missing, damaged, or late delivery? Let us sort it.</p>
                 </button>
-                <button onclick="waSupport('I want to change my delivery address')" class="dash-card text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
-                    <div class="w-10 h-10 bg-brand-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-brand-gold/20 transition-colors">
-                        <i class="fa-solid fa-location-dot text-brand-gold"></i>
+                <button onclick="waSupport('I want to change my delivery address')" class="dash-card text-left transition-colors hover:border-brand-forest group">
+                    <div class="w-10 h-10 bg-brand-forest/10 rounded-tight flex items-center justify-center mb-3 group-hover:bg-brand-forest/20 transition-colors">
+                        <i class="fa-solid fa-location-dot text-brand-forest"></i>
                     </div>
                     <h3 class="font-bold mb-1">Change Address</h3>
-                    <p class="text-brand-charcoal/50 text-sm">Update where we deliver your juice.</p>
+                    <p class="text-brand-earth text-sm">Update where we deliver your juice.</p>
                 </button>
-                <button onclick="waSupport('I have a billing or payment question')" class="dash-card text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
-                    <div class="w-10 h-10 bg-brand-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-brand-gold/20 transition-colors">
-                        <i class="fa-solid fa-credit-card text-brand-gold"></i>
+                <button onclick="waSupport('I have a billing or payment question')" class="dash-card text-left transition-colors hover:border-brand-forest group">
+                    <div class="w-10 h-10 bg-brand-forest/10 rounded-tight flex items-center justify-center mb-3 group-hover:bg-brand-forest/20 transition-colors">
+                        <i class="fa-solid fa-credit-card text-brand-forest"></i>
                     </div>
                     <h3 class="font-bold mb-1">Billing Question</h3>
-                    <p class="text-brand-charcoal/50 text-sm">Payment issues or invoice requests.</p>
+                    <p class="text-brand-earth text-sm">Payment issues or invoice requests.</p>
                 </button>
-                <button onclick="waSupport('I have a general question about Chanta')" class="dash-card text-left hover:shadow-lg transition-all hover:-translate-y-1 group">
-                    <div class="w-10 h-10 bg-brand-gold/10 rounded-xl flex items-center justify-center mb-3 group-hover:bg-brand-gold/20 transition-colors">
-                        <i class="fa-solid fa-comment text-brand-gold"></i>
+                <button onclick="waSupport('I have a general question about Chanta')" class="dash-card text-left transition-colors hover:border-brand-forest group">
+                    <div class="w-10 h-10 bg-brand-forest/10 rounded-tight flex items-center justify-center mb-3 group-hover:bg-brand-forest/20 transition-colors">
+                        <i class="fa-solid fa-comment text-brand-forest"></i>
                     </div>
                     <h3 class="font-bold mb-1">General Enquiry</h3>
-                    <p class="text-brand-charcoal/50 text-sm">Anything else — just ask.</p>
+                    <p class="text-brand-earth text-sm">Anything else — just ask.</p>
                 </button>
             </div>
 
             <!-- Message form -->
             <div class="dash-card">
                 <h3 class="font-bold mb-1">Send us a message</h3>
-                <p class="text-brand-charcoal/40 text-sm mb-5">We'll get back to you within 2 hours during business hours.</p>
+                <p class="text-brand-earth text-sm mb-5">We'll get back to you within 2 hours during business hours.</p>
                 <form onsubmit="submitSupport(event)" class="space-y-4">
                     <div>
-                        <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Topic</label>
+                        <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Topic</label>
                         <select id="support-topic" class="inp" style="background:white;">
                             <option value="order">Order Issue</option>
                             <option value="delivery">Delivery Question</option>
@@ -441,11 +464,11 @@
                         </select>
                     </div>
                     <div>
-                        <label class="text-brand-charcoal/50 text-xs uppercase tracking-widest font-bold block mb-1.5">Message</label>
+                        <label class="text-brand-earth text-xs uppercase tracking-widest font-bold block mb-1.5">Message</label>
                         <textarea id="support-msg" required placeholder="Describe your issue in as much detail as possible..." class="inp" style="min-height:120px; resize:vertical;"></textarea>
                     </div>
                     <div class="flex gap-3">
-                        <button type="submit" class="flex-1 bg-brand-charcoal text-white font-bold py-4 rounded-full text-sm hover:bg-brand-gold transition-colors">
+                        <button type="submit" class="flex-1 bg-brand-forest text-brand-cream font-bold py-4 rounded-full text-sm hover:bg-brand-forest transition-colors">
                             <i class="fa-solid fa-paper-plane mr-2"></i> Send Message
                         </button>
                         <button type="button" onclick="waSupport(document.getElementById('support-msg').value || 'Hi, I need some help')" class="bg-[#25D366] text-white font-bold py-4 px-6 rounded-full text-sm hover:scale-[1.02] transition-transform">
@@ -454,9 +477,9 @@
                     </div>
                 </form>
                 <div id="support-success" class="hidden text-center py-6">
-                    <i class="fa-solid fa-check text-brand-gold text-2xl mb-3 block"></i>
+                    <i class="fa-solid fa-check text-brand-forest text-2xl mb-3 block"></i>
                     <h4 class="font-bold mb-1">Message sent!</h4>
-                    <p class="text-brand-charcoal/40 text-sm">We'll be in touch within 2 hours.</p>
+                    <p class="text-brand-earth text-sm">We'll be in touch within 2 hours.</p>
                 </div>
             </div>
         </section>
@@ -539,18 +562,19 @@
         const greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
         document.getElementById('dash-greeting').textContent = `${greet}, ${user.first} 👋`;
 
-        // Stats
+        // Stats — show the user's real pack; absent, unrecognized, or inherited-key values get a neutral empty state
+        const pack = Object.prototype.hasOwnProperty.call(PACK_PRICES, user.pack || '') ? user.pack : '';
         const orders = JSON.parse(localStorage.getItem(`chanta_orders_${user.email}`) || '[]');
         document.getElementById('stat-orders').textContent = orders.length || '—';
-        document.getElementById('stat-pack').textContent   = pack;
-        document.getElementById('ov-pack').textContent     = PACK_LABELS[pack];
-        document.getElementById('sub-plan-label').textContent = `${PACK_LABELS[pack]} / monthly`;
-        document.getElementById('sub-since').textContent   = user.since || 'Mar 2026';
-        document.getElementById('sub-amount').textContent  = `R ${PACK_PRICES[pack]}/mo`;
-        document.getElementById('pay-amount').textContent  = `R ${PACK_PRICES[pack]}`;
+        document.getElementById('stat-pack').textContent   = pack || '—';
+        document.getElementById('ov-pack').textContent     = PACK_LABELS[pack] || 'pack';
+        document.getElementById('sub-plan-label').textContent = pack ? `${PACK_LABELS[pack]} / monthly` : 'No pack selected';
+        document.getElementById('sub-since').textContent   = user.since || '—';
+        document.getElementById('sub-amount').textContent  = pack ? `R ${PACK_PRICES[pack]}/mo` : '—';
+        document.getElementById('pay-amount').textContent  = pack ? `R ${PACK_PRICES[pack]}` : '—';
 
-        // Next billing / delivery (10th next month)
-        const next10 = nextTenth();
+        // Next billing / delivery (10th next month) — only meaningful when a pack is on file
+        const next10 = pack ? nextTenth() : '—';
         document.getElementById('sub-next-billing').textContent = next10;
         document.getElementById('ov-delivery-date').textContent  = next10;
         document.getElementById('pay-due-date').textContent      = next10;
@@ -579,7 +603,7 @@
             el.innerHTML = `
                 <div class="text-center py-8">
                     <i class="fa-solid fa-box-open text-brand-charcoal/20 text-3xl mb-3 block"></i>
-                    <p class="text-brand-charcoal/40 text-sm">No orders yet — your first delivery is on its way soon.</p>
+                    <p class="text-brand-earth text-sm">No orders yet — your first delivery is on its way soon.</p>
                 </div>
             `;
             return;
@@ -587,12 +611,12 @@
         el.innerHTML = orders.map(o => `
             <div class="flex items-center justify-between py-3 border-b border-brand-charcoal/5 last:border-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 bg-brand-gold/10 rounded-xl flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-box text-brand-gold text-sm"></i>
+                    <div class="w-9 h-9 bg-brand-forest/10 rounded-tight flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-box text-brand-forest text-sm"></i>
                     </div>
                     <div>
                         <p class="font-semibold text-sm">${o.pack}</p>
-                        <p class="text-brand-charcoal/40 text-xs">${o.date} · #${o.id}</p>
+                        <p class="text-brand-earth text-xs">${o.date} · #${o.id}</p>
                     </div>
                 </div>
                 <div class="text-right">
@@ -606,14 +630,14 @@
     function renderBilling(orders, pack) {
         const el = document.getElementById('billing-list');
         if (!orders || orders.length === 0) {
-            el.innerHTML = `<p class="text-brand-charcoal/40 text-sm text-center py-4">No billing history yet.</p>`;
+            el.innerHTML = `<p class="text-brand-earth text-sm text-center py-4">No billing history yet.</p>`;
             return;
         }
         el.innerHTML = orders.slice().reverse().map(o => `
             <div class="flex items-center justify-between py-3 border-b border-brand-charcoal/5 last:border-0">
                 <div>
                     <p class="font-semibold text-sm">${PACK_LABELS[pack] || o.pack} — Monthly</p>
-                    <p class="text-brand-charcoal/40 text-xs">${o.date}</p>
+                    <p class="text-brand-earth text-xs">${o.date}</p>
                 </div>
                 <div class="text-right flex items-center gap-3">
                     <p class="font-bold text-sm">${o.amount}</p>
@@ -630,11 +654,11 @@
             { pack:'54', label:'54 Pack', price:'R 1,469/mo', saving:'15% off' },
         ];
         document.getElementById('plan-options').innerHTML = plans.map(p => `
-            <div class="border-2 rounded-2xl p-4 text-center cursor-pointer transition-all ${p.pack === currentPack ? 'border-brand-gold bg-brand-gold/5' : 'border-brand-charcoal/8 hover:border-brand-gold/40'}">
+            <div class="border-2 rounded-tight p-4 text-center cursor-pointer transition-all ${p.pack === currentPack ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-charcoal/8 hover:border-brand-forest/40'}">
                 <p class="font-bold text-lg">${p.label}</p>
-                <p class="text-brand-gold font-bold text-sm">${p.price}</p>
-                <p class="text-brand-charcoal/40 text-xs">${p.saving}</p>
-                ${p.pack === currentPack ? '<p class="text-brand-gold text-xs font-bold mt-2">Current Plan</p>' : `<button onclick="changePlan('${p.pack}')" class="mt-2 text-xs text-brand-charcoal/50 font-bold hover:text-brand-gold transition-colors">Switch</button>`}
+                <p class="text-brand-forest font-bold text-sm">${p.price}</p>
+                <p class="text-brand-earth text-xs">${p.saving}</p>
+                ${p.pack === currentPack ? '<p class="text-brand-forest text-xs font-bold mt-2">Current Plan</p>' : `<button onclick="changePlan('${p.pack}')" class="mt-2 text-xs text-brand-earth font-bold hover:text-brand-forest transition-colors">Switch</button>`}
             </div>
         `).join('');
     }
@@ -682,8 +706,11 @@
 
     function makePayment() {
         const cur = JSON.parse(localStorage.getItem('chanta_current') || '{}');
-        const pack = cur.pack || '24';
-        const amount = PACK_PRICES[pack];
+        if (!Object.prototype.hasOwnProperty.call(PACK_PRICES, cur.pack || '')) {
+            alert('No pack is on file for your account yet — please choose a pack under Subscription first.');
+            return;
+        }
+        const amount = PACK_PRICES[cur.pack];
         window.open(`https://pay.yoco.com/chanta?amount=${amount}`, '_blank');
     }
 

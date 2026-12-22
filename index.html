@@ -6,7 +6,9 @@
     <title>Chanta Store</title>
 
     <!-- Fonts -->
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Libraries -->
@@ -22,15 +24,15 @@
                 extend: {
                     colors: {
                         brand: {
-                            yellow: '#F9D151',
-                            gold: '#D4AF37',
-                            charcoal: '#242424',
-                            sage: '#E3EDE8',
-                            earth: '#8B7355',
-                            cream: '#FDFCF8',
-                            forest: '#2D3A2D',
-                            red: '#D9381E',
-                            stone: '#E8E6DF'
+                            yellow: '#F59E1B',   /* Navel amber */
+                            gold: '#E8890F',     /* Valencia orange — hero colour */
+                            charcoal: '#172019', /* Ink */
+                            sage: '#D7E3D2',
+                            earth: '#585C53',
+                            cream: '#F2E4D4',    /* Paper */
+                            forest: '#0F4D2F',   /* Chanta green */
+                            red: '#A3321F',
+                            stone: '#E8D7C0'     /* Paper tile */
                         }
                     },
                     borderRadius: {
@@ -44,8 +46,19 @@
 
     <style>
         :root {
-            --bg-color: #FDFCF8;
-            --bg-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            --paper: #F2E4D4;      /* cream paper ground, matched to the artwork */
+            --card: #F9F1E6;       /* flat paper card */
+            --tile: #E8D7C0;       /* deeper paper */
+            --ink: #172019;
+            --green: #0F4D2F;      /* forest — cards, buttons */
+            --gold: #C9A250;       /* arcs, bars, progress only — never text on paper */
+            --navel: #F59E1B;
+            --valencia: #E8890F;
+            --caracara: #F07A4F;
+            --muted: #585C53;
+            --hairline: #DCC7AC;
+            --tint: #D7E3D2;
+            --bg-color: var(--paper);
         }
 
         * {
@@ -55,13 +68,68 @@
         }
 
         body {
-            background-color: var(--bg-color);
-            background-image: var(--bg-noise);
-            color: #242424;
-            font-family: 'General Sans', sans-serif;
+            background: var(--paper) url('assets/pack/paper.jpg') 0 0/250px 250px;
+            color: var(--ink);
+            font-family: 'Instrument Sans', sans-serif;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-style: normal;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .paper { background: var(--paper) url('assets/pack/paper.jpg') 0 0/250px 250px; }
+
+        /* Collage parts, straight from the art direction */
+        .disc { position: absolute; border-radius: 50%; }
+        .arc  { position: absolute; border-radius: 50%; border: 1.5px solid transparent;
+                border-top-color: var(--gold); border-left-color: var(--gold); }
+        .art-block { position: absolute; background: var(--green); }
+
+        .eyebrow {
+            font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase;
+            font-weight: 600; color: #775820;
+        }
+
+        /* Flat paper card: hairline, tight 6px corners, no shadow */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--hairline);
+            border-radius: 6px;
+        }
+
+        button:focus-visible, input:focus-visible, a:focus-visible {
+            outline: 2px solid var(--green);
+            outline-offset: 2px;
+        }
+
+        /* Same-day cutoff running out */
+        .card.urgent { background: #F7CFB0; border-color: #A3321F; }
+
+        /* Google Places dropdown, brought into the paper system */
+        .pac-container {
+            background: var(--card);
+            border: 1px solid var(--hairline);
+            border-radius: 6px;
+            box-shadow: none !important;
+            font-family: 'Instrument Sans', sans-serif;
+            margin-top: 4px;
+        }
+        .pac-item {
+            border-top: 1px solid var(--hairline);
+            padding: 0.5rem 0.75rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .pac-item:first-child { border-top: none; }
+        .pac-item:hover, .pac-item-selected { background: var(--tile); }
+        .pac-item-query { color: var(--ink); font-size: 0.95rem; }
+        .pac-icon { display: none; }
+        .pac-logo::after { opacity: 0.6; }
 
         /* Opening Section */
         #intro {
@@ -79,38 +147,113 @@
             background-color: var(--bg-color);
         }
 
+        /* Poster hero: the collage artwork meets the paper with no visible edge */
         .hero-image {
             position: absolute;
             top: 0;
-            left: 0;
-            width: 100%;
+            right: 0;
+            width: 72%;
             height: 100%;
             object-fit: cover;
-            object-position: center;
+            object-position: center right;
             z-index: -1;
-            /* Optional: add a slight gradient overlay to ensure text visibility */
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 82%, transparent 100%);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%), linear-gradient(180deg, #000 82%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+        }
+
+        /* Hero wordmark sits on the open paper at the left, as the posters do */
+        .hero-copy {
+            position: absolute;
+            left: clamp(1.25rem, 6vw, 5.5rem);
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: min(30rem, 42vw);
+            z-index: 1;
+        }
+        .hero-copy h1 {
+            font-size: clamp(2.75rem, 6vw, 5.25rem);
+            line-height: 0.96;
+            margin-bottom: 1.1rem;
+        }
+        .hero-copy p {
+            font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+            line-height: 1.55;
+            color: var(--muted);
+            max-width: 26rem;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+        .btn-forest {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            background: var(--green); color: var(--paper);
+            font-weight: 700; font-size: 0.9rem;
+            padding: 0.95rem 1.6rem; border-radius: 999px;
+            border: none; cursor: pointer; text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-forest:hover { background: #0A3A23; color: var(--paper); }
+        .btn-quiet {
+            display: inline-flex; align-items: center; gap: 0.55rem;
+            background: transparent; color: var(--ink);
+            border: 1px solid var(--hairline);
+            font-weight: 700; font-size: 0.9rem;
+            padding: 0.95rem 1.6rem; border-radius: 999px;
+            cursor: pointer; text-decoration: none;
+            transition: border-color 0.2s;
+        }
+        .btn-quiet:hover { border-color: var(--green); color: var(--ink); }
+
+        @media (max-width: 860px) {
+            /* Poster drops to the lower half; the copy keeps clean paper above it. */
+            .hero-image {
+                width: 100%;
+                height: 46%;
+                top: auto;
+                bottom: 0;
+                object-position: center bottom;
+                mask-image: linear-gradient(180deg, transparent, #000 16%);
+                -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%);
+                -webkit-mask-composite: source-over;
+                mask-composite: add;
+            }
+            .hero-copy {
+                top: clamp(4.25rem, 9vh, 6rem);
+                transform: none;
+                max-width: none;
+                right: clamp(1.25rem, 6vw, 5.5rem);
+            }
+            .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 3rem); margin-bottom: 0.75rem; }
+            .hero-copy p { max-width: 32rem; font-size: 0.95rem; }
+            .hero-actions { margin-top: 1.25rem; gap: 0.6rem; }
+            .btn-forest, .btn-quiet { padding: 0.8rem 1.3rem; font-size: 0.85rem; }
+            /* The outline button needs a ground of its own where the poster rises. */
+            .btn-quiet { background: var(--paper); }
         }
 
         .scroll-indicator {
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.3em;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
             text-transform: uppercase;
-            color: #242424;
+            color: var(--ink);
             margin-bottom: 3rem;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 1rem;
-            opacity: 0.6;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            /* keep clear of the bottle label centred in the hero photo */
+            align-self: flex-start;
+            margin-left: clamp(1.25rem, 5vw, 4rem);
         }
 
         .scroll-line {
             width: 1px;
             height: 40px;
-            background-color: #242424;
+            background-color: var(--ink);
             animation: pulse-line 2s infinite ease-in-out;
         }
 
@@ -153,11 +296,11 @@
         .ticker-text-block {
             display: flex;
             align-items: center;
+            font-family: 'Fraunces', Georgia, serif;
             font-size: clamp(3rem, 12vw, 12rem);
             font-weight: 700;
-            line-height: 0.9;
-            text-transform: uppercase;
-            letter-spacing: -0.04em;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
         }
 
         .juice-logo {
@@ -172,7 +315,7 @@
         .word-box {
             display: inline-block;
             margin: 0 0.1em;
-            color: #1a1a1a;
+            color: #172019;
             will-change: transform, color;
             transform-origin: center center;
             transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
@@ -204,7 +347,7 @@
         }
         #operating-room-panel {
             pointer-events: auto;
-            color: #242424; /* override dark body text */
+            color: #172019; /* override dark body text */
         }
 
         /* Fixed Footer */
@@ -219,17 +362,17 @@
         }
         
         .hud-footer a {
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: rgba(36, 36, 36, 0.4);
+            letter-spacing: 0.18em;
+            color: #585C53;
             text-decoration: none;
             transition: color 0.3s ease;
         }
 
         .hud-footer a:hover {
-            color: rgba(36, 36, 36, 1);
+            color: #E8890F;
         }
 
 
@@ -259,10 +402,15 @@
             .hud-footer a {
                 font-size: 0.65rem;
                 letter-spacing: 0.12em;
-                color: rgba(36,36,36,0.5); /* Grey text */
+                color: #585C53;
                 background: transparent;
                 padding: 0.4rem;
                 border: none;
+            }
+
+            .hero-disc {
+                right: -10vw;
+                bottom: -12vmin;
             }
 
             /* Scroll indicator — smaller on mobile */
@@ -280,7 +428,18 @@
 
 
     <section id="intro">
-        <img src="hero.png" alt="Chanta Cold-Pressed Organic Orange Juice" class="hero-image">
+        <img src="assets/pack/life-stall.jpg"
+             alt="A Chanta vendor handing a bottle of cold-pressed orange juice to a customer at the Melrose Arch stall"
+             class="hero-image">
+        <div class="hero-copy">
+            <p class="eyebrow" style="margin-bottom:0.9rem;">Cold-pressed in Johannesburg</p>
+            <h1>Squeezed<br>this morning.</h1>
+            <p>Oranges pressed the day you drink them — delivered across Johannesburg, poured at our stall, and partnered into the rooms that care about it.</p>
+            <div class="hero-actions">
+                <a href="our-partnerships.html" class="btn-forest"><i class="fa-solid fa-handshake"></i> Partner with us</a>
+                <a href="#bundles-layer" class="btn-quiet" onclick="scrollToBundles(event)"><i class="fa-solid fa-basket-shopping"></i> Order a bundle</a>
+            </div>
+        </div>
         <div class="scroll-indicator">
             <span>Discover</span>
             <div class="scroll-line"></div>
@@ -321,58 +480,95 @@
 
             <!-- LAYER 2: THE WORKING SURFACE -->
             <div class="bundles-section pr-[5vw] lg:pr-[8vw]" id="bundles-layer">
-                <!-- Select Bundle Title (Vertical stacked text to look cool horizontal) -->
-                <div class="mx-6 lg:mx-8 shrink-0 flex flex-col items-end opacity-50">
-                    <span class="text-sm tracking-widest uppercase mb-4 text-brand-gold">Step Two</span>
-                    <h2 class="text-5xl lg:text-6xl font-bold text-right italic font-light">Choose<br>Your<br>Bundle</h2>
+                <!-- Select Bundle Title -->
+                <div class="mx-6 lg:mx-8 shrink-0 flex flex-col items-end">
+                    <span class="eyebrow mb-4">Step Two</span>
+                    <h2 class="text-5xl lg:text-6xl text-right leading-[0.98]">Choose<br>your<br>bundle</h2>
                 </div>
 
-                <!-- Bundle 1 -->
-                <div class="w-[310px] lg:w-[330px] shrink-0 bg-white shadow-xl shadow-brand-charcoal/5 border border-brand-charcoal/5 rounded-[2.5rem] overflow-hidden flex flex-col hover:-translate-y-2 transition-transform duration-500 whitespace-normal">
-                    <div class="w-full h-48 overflow-hidden">
-                        <img src="bundle-independent.png" alt="Independent" class="w-full h-full object-cover">
+                <!-- Bundle 1 — Navel, 500 ml glass drawn to scale -->
+                <div class="w-[310px] lg:w-[330px] shrink-0 card overflow-hidden flex flex-col whitespace-normal">
+                    <div class="paper w-full h-56 relative overflow-hidden" style="border-bottom:1px solid #DCC7AC;">
+                        <span class="disc" style="width:112px;height:112px;top:18px;right:26px;background:#F59E1B;" aria-hidden="true"></span>
+                        <span class="arc" style="width:144px;height:144px;top:2px;right:10px;transform:rotate(-12deg);" aria-hidden="true"></span>
+                        <span class="art-block" style="left:18%;right:0;bottom:0;height:30px;" aria-hidden="true"></span>
+                        <img src="assets/pack/bottle-glass-navel.png" alt="Chanta Navel orange juice in a 500 ml glass bottle"
+                             style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);height:126px;width:auto;display:block;">
                     </div>
-                    <div class="p-8">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-2 block">Independent Bundle</span>
-                        <h3 class="text-3xl font-bold mb-2">12 Pack</h3>
-                        <div class="text-4xl font-bold mb-1">R 399</div>
-                        <ul class="space-y-3 text-sm text-brand-charcoal/70 mb-8 mt-6">
-                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-gold mt-0.5"></i>Free delivery within 4km</li>
+                    <div class="p-7 flex flex-col flex-1">
+                        <span class="eyebrow mb-2 block">Independent Bundle</span>
+                        <h3 class="text-3xl mb-1">12 Pack</h3>
+                        <div class="text-3xl mb-1" style="font-family:'Fraunces',Georgia,serif;font-weight:700;">R 399</div>
+                        <ul class="space-y-2 text-sm mb-7 mt-4" style="color:#585C53;">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-forest mt-0.5"></i>Free delivery within 4km</li>
                         </ul>
-                        <button onclick="selectBundle(0)" class="w-full py-4 bg-white text-brand-charcoal rounded-full font-bold hover:bg-brand-gold hover:text-white transition-colors">Configure & Checkout</button>
-                    </div>
-                </div>
-
-                <!-- Bundle 2 -->
-                <div class="w-[310px] lg:w-[330px] shrink-0 bg-brand-charcoal border-2 border-brand-gold rounded-[2.5rem] overflow-hidden flex flex-col hover:-translate-y-2 transition-transform duration-500 whitespace-normal relative z-10 scale-105">
-                    <div class="w-full h-48 overflow-hidden relative">
-                        <img src="bundle-family.png" alt="Family" class="w-full h-full object-cover">
-                        <div class="absolute top-4 right-4 bg-brand-gold text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</div>
-                    </div>
-                    <div class="p-8">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-2 block">Family Bundle</span>
-                        <h3 class="text-3xl font-bold mb-2 text-white">24 Pack</h3>
-                        <div class="text-4xl font-bold mb-1 text-white">R 589</div>
-                        <ul class="space-y-3 text-sm text-white/70 mb-8 mt-6">
-                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-gold mt-0.5"></i>Free delivery within 4km</li>
-                        </ul>
-                        <button onclick="selectBundle(1)" class="w-full py-4 bg-brand-gold text-white rounded-full font-bold hover:bg-white hover:text-brand-charcoal transition-colors shadow-lg shadow-brand-gold/20">Configure & Checkout</button>
+                        <button onclick="selectBundle(0)" class="w-full py-4 mt-auto bg-brand-forest text-brand-cream rounded-full font-bold transition-colors hover:bg-[#0A3A23]">Configure &amp; Checkout</button>
                     </div>
                 </div>
 
-                <!-- Bundle 3 -->
-                <div class="w-[310px] lg:w-[330px] shrink-0 bg-white shadow-xl shadow-brand-charcoal/5 border border-brand-charcoal/5 rounded-[2.5rem] overflow-hidden flex flex-col hover:-translate-y-2 transition-transform duration-500 whitespace-normal">
-                    <div class="w-full h-48 overflow-hidden">
-                        <img src="bundle-community.png" alt="Community" class="w-full h-full object-cover">
+                <!-- Bundle 2 — Valencia -->
+                <div class="w-[310px] lg:w-[330px] shrink-0 card overflow-hidden flex flex-col whitespace-normal relative z-10">
+                    <div class="paper w-full h-56 relative overflow-hidden" style="border-bottom:1px solid #DCC7AC;">
+                        <span class="disc" style="width:112px;height:112px;top:18px;right:26px;background:#E8890F;" aria-hidden="true"></span>
+                        <span class="arc" style="width:144px;height:144px;top:2px;right:10px;transform:rotate(-12deg);" aria-hidden="true"></span>
+                        <span class="art-block" style="left:18%;right:0;bottom:0;height:30px;" aria-hidden="true"></span>
+                        <img src="assets/pack/bottle-glass-valencia.png" alt="Chanta Valencia orange juice in a 500 ml glass bottle"
+                             style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);height:126px;width:auto;display:block;">
+                        <span class="tag" style="position:absolute;top:12px;left:12px;background:#0F4D2F;color:#F2E4D4;font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;padding:4px 7px;border-radius:3px;">Most popular</span>
                     </div>
-                    <div class="p-8">
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-2 block">Community Bundle</span>
-                        <h3 class="text-3xl font-bold mb-2">54 Pack</h3>
-                        <div class="text-4xl font-bold mb-1">R 1,729</div>
-                        <ul class="space-y-3 text-sm text-brand-charcoal/70 mb-8 mt-6">
-                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-gold mt-0.5"></i>Free delivery within 4km</li>
+                    <div class="p-7 flex flex-col flex-1">
+                        <span class="eyebrow mb-2 block">Family Bundle</span>
+                        <h3 class="text-3xl mb-1">24 Pack</h3>
+                        <div class="text-3xl mb-1" style="font-family:'Fraunces',Georgia,serif;font-weight:700;">R 589</div>
+                        <ul class="space-y-2 text-sm mb-7 mt-4" style="color:#585C53;">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-forest mt-0.5"></i>Free delivery within 4km</li>
                         </ul>
-                        <button onclick="selectBundle(2)" class="w-full py-4 bg-white text-brand-charcoal rounded-full font-bold hover:bg-brand-gold hover:text-white transition-colors">Configure & Checkout</button>
+                        <button onclick="selectBundle(1)" class="w-full py-4 mt-auto bg-brand-forest text-brand-cream rounded-full font-bold transition-colors hover:bg-[#0A3A23]">Configure &amp; Checkout</button>
+                    </div>
+                </div>
+
+                <!-- Bundle 3 — Cara Cara -->
+                <div class="w-[310px] lg:w-[330px] shrink-0 card overflow-hidden flex flex-col whitespace-normal">
+                    <div class="paper w-full h-56 relative overflow-hidden" style="border-bottom:1px solid #DCC7AC;">
+                        <span class="disc" style="width:112px;height:112px;top:18px;right:26px;background:#F07A4F;" aria-hidden="true"></span>
+                        <span class="arc" style="width:144px;height:144px;top:2px;right:10px;transform:rotate(-12deg);" aria-hidden="true"></span>
+                        <span class="art-block" style="left:18%;right:0;bottom:0;height:30px;" aria-hidden="true"></span>
+                        <img src="assets/pack/bottle-glass-caracara.png" alt="Chanta Cara Cara orange juice in a 500 ml glass bottle"
+                             style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);height:126px;width:auto;display:block;">
+                    </div>
+                    <div class="p-7 flex flex-col flex-1">
+                        <span class="eyebrow mb-2 block">Community Bundle</span>
+                        <h3 class="text-3xl mb-1">54 Pack</h3>
+                        <div class="text-3xl mb-1" style="font-family:'Fraunces',Georgia,serif;font-weight:700;">R 1,729</div>
+                        <ul class="space-y-2 text-sm mb-7 mt-4" style="color:#585C53;">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-brand-forest mt-0.5"></i>Free delivery within 4km</li>
+                        </ul>
+                        <button onclick="selectBundle(2)" class="w-full py-4 mt-auto bg-brand-forest text-brand-cream rounded-full font-bold transition-colors hover:bg-[#0A3A23]">Configure &amp; Checkout</button>
+                    </div>
+                </div>
+
+                <!-- Trade & partnership lead card — the main thing this site is for -->
+                <div class="w-[340px] lg:w-[380px] shrink-0 overflow-hidden flex flex-col whitespace-normal relative"
+                     style="background:#0F4D2F;border-radius:6px;color:#F2E4D4;">
+                    <span class="disc" style="width:120px;height:120px;right:-28px;top:-34px;background:#F68B0C;" aria-hidden="true"></span>
+                    <span class="arc" style="width:156px;height:156px;right:-46px;top:-52px;" aria-hidden="true"></span>
+                    <div class="p-8 flex flex-col flex-1 relative">
+                        <span class="eyebrow mb-3" style="color:#D8B567;">Hospitality &amp; trade</span>
+                        <h3 class="text-3xl mb-3" style="color:#F2E4D4;line-height:1.05;">Pour Chanta<br>at your place.</h3>
+                        <p class="text-sm mb-7" style="color:#BFD6C4;line-height:1.55;">
+                            Hotels, restaurants, festivals, markets and offices. Wholesale rates, a dedicated contact,
+                            and a reply within 24 hours.
+                        </p>
+                        <div class="flex flex-col gap-3 mt-auto">
+                            <a href="our-partnerships.html"
+                               class="w-full py-4 rounded-full font-bold text-center transition-colors"
+                               style="background:#F2E4D4;color:#0F4D2F;text-decoration:none;">Start a partnership</a>
+                            <button onclick="whatsappTradeEnquiry()"
+                                    class="w-full py-4 rounded-full font-bold transition-colors flex items-center justify-center gap-2"
+                                    style="background:transparent;color:#F2E4D4;border:1px solid rgba(242,228,212,.45);">
+                                <i class="fa-brands fa-whatsapp text-lg"></i> Ask on WhatsApp
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -382,15 +578,15 @@
 
 
     <!-- 3. LAYER 3: THE OPERATING ROOM -->
-    <div id="operating-room-overlay" onclick="closeOperatingRoom()" class="fixed inset-0 bg-[#FDFCF8]/90 backdrop-blur-md z-[80] hidden opacity-0 transition-opacity duration-300 pointer-events-none"></div>
+    <div id="operating-room-overlay" onclick="closeOperatingRoom()" class="fixed inset-0 bg-[#F2E4D4]/90 backdrop-blur-md z-[80] hidden opacity-0 transition-opacity duration-300 pointer-events-none"></div>
             
-    <div id="operating-room-panel" class="whitespace-normal fixed top-0 right-0 w-full max-w-xl h-full bg-white z-[90] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
-        <div class="p-8 border-b border-gray-50 flex justify-between items-center sticky top-0 bg-white z-10">
+    <div id="operating-room-panel" class="whitespace-normal fixed top-0 right-0 w-full max-w-xl h-full bg-brand-cream z-[90] border-l border-[#DCC7AC] flex flex-col transform translate-x-full transition-transform duration-500 ease-in-out">
+        <div class="p-8 border-b border-[#DCC7AC] flex justify-between items-center sticky top-0 bg-brand-cream z-10">
             <div>
-                <h3 class="text-2xl font-bold italic">Configure Order</h3>
-                <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mt-1">Delivery details & payment</p>
+                <h3 class="text-2xl font-bold">Configure Order</h3>
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-earth mt-1">Delivery details & payment</p>
             </div>
-            <button onclick="closeOperatingRoom()" class="w-12 h-12 rounded-full bg-brand-stone/40 flex items-center justify-center text-brand-charcoal hover:bg-brand-charcoal hover:text-white transition-all">
+            <button onclick="closeOperatingRoom()" class="w-12 h-12 rounded-full bg-brand-stone flex items-center justify-center text-brand-charcoal hover:bg-brand-forest hover:text-brand-cream transition-all">
                 <i class="fa-solid fa-xmark text-xl"></i>
             </button>
         </div>
@@ -398,26 +594,26 @@
         <div class="flex-grow overflow-y-auto overscroll-contain p-8 custom-scrollbar" data-lenis-prevent="true">
             <div id="order-form" class="w-full">
                 <div class="space-y-6">
-                    <div id="selected-bundle-display" class="bg-brand-stone/40 rounded-3xl p-6 flex flex-col gap-4">
+                    <div id="selected-bundle-display" class="card p-6 flex flex-col gap-4">
                         <div class="flex justify-between items-center">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Selected Bundle</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-brand-earth">Selected Bundle</p>
                                 <p id="selected-bundle-name" class="text-xl font-bold">—</p>
                             </div>
                             <div class="text-right">
-                                <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Bundle Price</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-brand-earth">Bundle Price</p>
                                 <p id="selected-bundle-price" class="text-2xl font-bold text-brand-charcoal">R —</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-6">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-brand-charcoal/40 mb-3">Delivery Time</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-brand-earth mb-3">Delivery Time</label>
                         <div class="grid grid-cols-2 gap-4">
-                            <button type="button" id="btn-standard" onclick="setDeliveryType('standard')" class="py-4 rounded-2xl border-2 border-brand-charcoal bg-brand-charcoal text-white font-bold text-sm transition-all">
+                            <button type="button" id="btn-standard" onclick="setDeliveryType('standard')" class="py-4 rounded-md border border-brand-forest bg-brand-forest text-brand-cream font-bold text-sm transition-all">
                                 <i class="fa-solid fa-calendar-day mr-2"></i>Day After Tomorrow
                             </button>
-                            <button type="button" id="btn-sameday" onclick="setDeliveryType('sameday')" class="py-4 rounded-2xl border-2 border-gray-200 text-gray-500 font-bold text-sm transition-all hover:border-brand-charcoal flex flex-col items-center justify-center">
+                            <button type="button" id="btn-sameday" onclick="setDeliveryType('sameday')" class="py-4 rounded-md border border-[#DCC7AC] bg-brand-cream text-brand-earth font-bold text-sm transition-all hover:border-brand-forest flex flex-col items-center justify-center">
                                 <span><i class="fa-solid fa-bolt mr-2"></i>Same Day</span>
                                 <span class="text-[10px] font-normal leading-tight mt-1">Before 10am only</span>
                             </button>
@@ -426,23 +622,23 @@
                     </div>
 
                     <div class="relative">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-brand-charcoal/40 mb-2">Delivery Address</label>
-                        <input type="text" id="order-address" placeholder="Start typing your address..." class="w-full bg-brand-stone/20 border-2 border-transparent focus:border-brand-charcoal rounded-2xl px-6 py-4 outline-none transition-all">
-                        <p class="text-[10px] text-gray-400 mt-2">We calculate from Rosebank Mall, Johannesburg</p>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-brand-earth mb-2">Delivery Address</label>
+                        <input type="text" id="order-address" placeholder="Start typing your address..." class="w-full bg-brand-cream border border-[#DCC7AC] focus:border-brand-forest rounded-md px-5 py-4 outline-none transition-all">
+                        <p class="text-[10px] text-brand-earth mt-2">We calculate from Rosebank Mall, Johannesburg</p>
                     </div>
 
-                    <button onclick="calculateDelivery()" id="calc-btn" class="w-full py-5 bg-brand-stone rounded-2xl font-bold text-brand-charcoal hover:bg-brand-charcoal hover:text-white transition-all flex items-center justify-center gap-3 mt-6">
+                    <button onclick="calculateDelivery()" id="calc-btn" class="w-full py-5 bg-brand-stone rounded-full font-bold text-brand-charcoal hover:bg-brand-forest hover:text-brand-cream transition-all flex items-center justify-center gap-3 mt-6">
                         <i class="fa-solid fa-location-dot"></i> Calculate Delivery Cost
                     </button>
 
-                    <div id="delivery-result" class="hidden bg-brand-sage/50 rounded-3xl p-6">
+                    <div id="delivery-result" class="hidden card p-6" style="background:#D7E3D2;border-color:#0F4D2F;">
                         <div class="flex justify-between items-center mb-4">
                             <div>
-                                <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Distance</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-brand-earth">Distance</p>
                                 <p id="delivery-distance" class="text-lg font-bold">— km</p>
                             </div>
                             <div class="text-right">
-                                <p class="text-xs font-bold uppercase tracking-widest text-gray-400">Delivery Cost</p>
+                                <p class="text-xs font-bold uppercase tracking-widest text-brand-earth">Delivery Cost</p>
                                 <p id="delivery-cost" class="text-2xl font-bold text-brand-charcoal">R —</p>
                             </div>
                         </div>
@@ -450,30 +646,30 @@
                             <p class="text-sm font-bold uppercase tracking-widest text-brand-charcoal">Total</p>
                             <p id="delivery-total" class="text-3xl font-bold text-brand-charcoal">R —</p>
                         </div>
-                        <p id="delivery-time-note" class="text-xs text-gray-400 mt-3 text-center"></p>
+                        <p id="delivery-time-note" class="text-xs text-brand-earth mt-3 text-center"></p>
                     </div>
 
                     <!-- Same-day delivery cutoff countdown -->
                     <div id="cutoff-timer-wrap" class="mt-6 mb-2">
-                        <div id="cutoff-available" class="flex items-center gap-3 bg-brand-sage/10 border border-brand-sage/30 rounded-2xl px-4 py-3">
+                        <div id="cutoff-available" class="flex items-center gap-3 card px-4 py-3">
                             <i id="cutoff-icon" class="fa-solid fa-clock text-brand-gold text-lg shrink-0"></i>
                             <div>
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-brand-charcoal/60 mb-0.5">Same-day cutoff</p>
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-brand-earth mb-0.5">Same-day cutoff</p>
                                 <p id="cutoff-text" class="text-sm font-bold text-brand-charcoal">Calculating...</p>
                             </div>
                         </div>
-                        <div id="cutoff-passed" class="hidden flex items-center gap-3 bg-gray-100 rounded-2xl px-4 py-3">
-                            <i class="fa-solid fa-moon text-gray-400 text-lg shrink-0"></i>
-                            <p class="text-sm text-gray-500">Same-day cutoff passed. <strong>Next-day delivery</strong> available.</p>
+                        <div id="cutoff-passed" class="hidden flex items-center gap-3 bg-brand-stone rounded-md px-4 py-3">
+                            <i class="fa-solid fa-moon text-brand-earth text-lg shrink-0"></i>
+                            <p class="text-sm text-brand-earth">Same-day cutoff passed. <strong class="text-brand-charcoal">Next-day delivery</strong> available.</p>
                         </div>
                     </div>
 
                     <div id="checkout-btns" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                        <p class="md:col-span-2 text-[10px] text-gray-400 text-center mb-0 mt-4 uppercase font-bold tracking-widest">Secure payment via Yoco or Cash/EFT on WhatsApp</p>
-                        <button onclick="checkoutBundleYoco()" class="w-full bg-brand-charcoal text-white py-5 rounded-full font-bold text-lg shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+                        <p class="md:col-span-2 text-[10px] text-brand-earth text-center mb-0 mt-4 uppercase font-bold tracking-widest">Secure payment via Yoco or Cash/EFT on WhatsApp</p>
+                        <button onclick="checkoutBundleYoco()" class="w-full bg-brand-forest text-brand-cream py-5 rounded-full font-bold text-lg hover:bg-[#0A3A23] transition-all flex items-center justify-center gap-3">
                             <i class="fa-solid fa-credit-card text-xl"></i> Pay via Yoco
                         </button>
-                        <button onclick="checkoutBundleWhatsApp()" class="w-full bg-[#25D366] text-white py-5 rounded-full font-bold text-lg shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+                        <button onclick="checkoutBundleWhatsApp()" class="w-full bg-[#25D366] text-white py-5 rounded-full font-bold text-lg hover:brightness-95 transition-all flex items-center justify-center gap-3">
                             <i class="fa-brands fa-whatsapp text-xl"></i> Order via WhatsApp
                         </button>
                     </div>
@@ -529,11 +725,11 @@
             document.getElementById('sameday-warning').classList.add('hidden');
             deliveryType = type;
             document.getElementById('btn-standard').className = type === 'standard'
-                ? 'py-4 rounded-2xl border-2 border-brand-charcoal bg-brand-charcoal text-white font-bold text-sm transition-all'
-                : 'py-4 rounded-2xl border-2 border-gray-200 text-gray-500 font-bold text-sm transition-all hover:border-brand-charcoal flex flex-col items-center justify-center';
+                ? 'py-4 rounded-md border border-brand-forest bg-brand-forest text-brand-cream font-bold text-sm transition-all'
+                : 'py-4 rounded-md border border-[#DCC7AC] bg-brand-cream text-brand-earth font-bold text-sm transition-all hover:border-brand-forest flex flex-col items-center justify-center';
             document.getElementById('btn-sameday').className = type === 'sameday'
-                ? 'py-4 rounded-2xl border-2 border-brand-charcoal bg-brand-charcoal text-white font-bold text-sm transition-all flex flex-col items-center justify-center'
-                : 'py-4 rounded-2xl border-2 border-gray-200 text-gray-500 font-bold text-sm transition-all hover:border-brand-charcoal flex flex-col items-center justify-center';
+                ? 'py-4 rounded-md border border-brand-forest bg-brand-forest text-brand-cream font-bold text-sm transition-all flex flex-col items-center justify-center'
+                : 'py-4 rounded-md border border-[#DCC7AC] bg-brand-cream text-brand-earth font-bold text-sm transition-all hover:border-brand-forest flex flex-col items-center justify-center';
         }
 
         function haversineKm(lat1, lng1, lat2, lng2) {
@@ -752,13 +948,10 @@
                     : `Only ${pad(mins)}m ${pad(secs)}s left for same-day delivery!`;
 
                 // Swap to urgency styling in last 60 min
-                if (isUrgent) {
-                    iconEl.className = 'fa-solid fa-fire text-red-500 text-lg shrink-0 animate-pulse';
-                    available.className = available.className
-                        .replace('bg-brand-sage/10 border-brand-sage/30', 'bg-red-50 border-red-200');
-                } else {
-                    iconEl.className = 'fa-solid fa-clock text-brand-gold text-lg shrink-0';
-                }
+                available.classList.toggle('urgent', isUrgent);
+                iconEl.className = isUrgent
+                    ? 'fa-solid fa-fire text-brand-red text-lg shrink-0'
+                    : 'fa-solid fa-clock text-brand-forest text-lg shrink-0';
 
                 available.classList.remove('hidden');
                 passed.classList.add('hidden');
@@ -766,6 +959,20 @@
         }
         updateCutoffTimer();
         setInterval(updateCutoffTimer, 1000);
+
+        function whatsappTradeEnquiry() {
+            const msg = "Hi Chanta! I'd like to talk about stocking or pouring Chanta at my business.";
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Hero "Order a bundle" — drive the horizontal timeline to the bundle layer
+        function scrollToBundles(e) {
+            if (e) e.preventDefault();
+            const spacer = document.getElementById('scroll-spacer');
+            if (!spacer) return;
+            const target = Math.max(0, spacer.offsetHeight - window.innerHeight * 0.5);
+            window.scrollTo({ top: target, behavior: 'smooth' });
+        }
 
         function openOperatingRoom() {
             const overlay = document.getElementById('operating-room-overlay');
@@ -881,10 +1088,10 @@
         // ─── CENTER PROXIMITY WORD POP ──────────────────────────────────
         // Colors each special word and scales all words based on distance from viewport center X
         const WORD_COLORS = {
-            'word-orange':   '#F97316', // orange
-            'word-chanta':   '#2D6A4F', // forest green
-            'word-pure':     '#D4AF37', // gold
-            'word-sunshine': '#D4AF37', // gold
+            'word-orange':   '#E8890F', // Valencia orange
+            'word-chanta':   '#0F4D2F', // Chanta green
+            'word-pure':     '#F59E1B', // Navel amber
+            'word-sunshine': '#F59E1B', // Navel amber
         };
 
         const wordBoxes = Array.from(document.querySelectorAll('.word-box'));
